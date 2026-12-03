@@ -2,6 +2,13 @@
 
 A tool for tracking and analyzing plant root growth from time-series images.
 
+| Raw photo | Traced roots |
+| :---: | :---: |
+| <img src="docs/images/raw-photo.jpg" alt="Raw photo of an agar plate with six seedlings" width="420"> | <img src="docs/images/traced-roots.jpg" alt="Traced roots, colored per plant" width="380"> |
+
+The tracker crops and rotates the plate, then traces each seedling's main root
+and laterals. Each plant gets its own color (plate `RT_26_2-25`, 2026-04-30).
+
 ## Features
 
 - **Automatic image preprocessing**: Cropping, rotation, and background removal
@@ -57,6 +64,19 @@ root_tracker/
    ```
 
 ## Usage
+
+### GUI
+
+```bash
+source venv/bin/activate
+python scripts/run_gui.py --config configs/in_vitro.yaml
+```
+
+![Root Tracker GUI in the Track step](docs/images/gui-track.jpg)
+
+The GUI walks through **Load → Preprocess → Track**. Image groups are on the left,
+the zoomable preview is in the middle, and the settings for the current step are
+on the right. Use **Export** to save results.
 
 ### Command Line
 
